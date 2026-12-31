@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שחר ואלכס – הזמנה ותפריט החתונה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF8F2;
+  --ink:#1F1B2E;
+  --muted:#54506A;
+  --indigo:#2D3A8C;
+  --purple:#7A4FA3;
+  --gold:#A97C2B;
+  --gold-light:#D2AE5C;
+  --gold-dark:#7E5A1A;
+  --lilac:#C9B6E4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(122,79,163,.22), transparent 34%),
+    radial-gradient(circle at 100% 8%, rgba(45,58,140,.18), transparent 34%),
+    radial-gradient(circle at 0% 92%, rgba(45,58,140,.18), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(122,79,163,.22), transparent 36%),
+    var(--ivory);
+  padding:16px 14px 48px;
+}
+
+.nav-wrap{
+  position:sticky;
+  top:10px;
+  z-index:20;
+  max-width:480px;
+  margin:0 auto 18px;
+  background:rgba(251,248,242,.92);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(210,174,92,.7);
+  border-radius:999px;
+  padding:6px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  box-shadow:0 6px 20px rgba(31,27,46,.08);
+}
+.nav-wrap a{
+  text-decoration:none;
+  text-align:center;
+  font-size:.92rem;
+  font-weight:700;
+  color:var(--indigo);
+  padding:9px 8px;
+  border-radius:999px;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-wrap a:hover,
+.nav-wrap a:focus-visible{
+  background:var(--indigo);
+  color:#fff;
+  outline:none;
+}
+
+main{
+  max-width:480px;
+  margin:0 auto;
+  display:grid;
+  gap:22px;
+}
+
+.card{
+  background:rgba(251,248,242,.94);
+  border:1.5px solid var(--gold-light);
+  border-radius:18px;
+  padding:32px 24px 28px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(31,27,46,.06);
+  position:relative;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(210,174,92,.45);
+  border-radius:12px;
+  pointer-events:none;
+}
+
+.arch{
+  border-radius:26px;
+  padding-top:34px;
+}
+
+.bsd{
+  font-family:"David Libre",Georgia,serif;
+  font-size:.86rem;
+  color:var(--muted);
+  position:absolute;
+  top:18px;
+  right:24px;
+  margin:0;
+}
+.verse{
+  margin:8px 0 14px;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.05rem;
+  color:var(--purple);
+}
+.names{
+  margin:0;
+  font-family:"David Libre",Georgia,serif;
+  font-weight:700;
+  font-size:3rem;
+  line-height:1.08;
+  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 48%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.names.single-line{
+  font-size:2.45rem;
+}
+.amp{
+  font-size:1.9rem;
+  display:inline-block;
+  margin:2px 0;
+  color:var(--gold);
+  -webkit-text-fill-color:var(--gold);
+}
+.rule{
+  width:64px;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),var(--purple),var(--gold-light),transparent);
+  margin:18px auto;
+}
+.lead{
+  margin:0 0 14px;
+  font-size:1.02rem;
+  line-height:1.5;
+  color:var(--ink);
+}
+.date-main{
+  margin:0;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.55rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.date-heb{
+  margin:4px 0 0;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.02rem;
+  color:var(--purple);
+}
+.schedule{
+  margin:16px 0 0;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--indigo);
+}
+.venue{
+  margin:8px 0 0;
+  font-size:1.02rem;
+  line-height:1.5;
+}
+.closing{
+  margin:18px 0 14px;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.12rem;
+  color:var(--ink);
+}
+.parents{
+  margin:14px auto 0;
+  padding-top:14px;
+  border-top:1px solid rgba(169,124,43,.32);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  font-size:.88rem;
+  line-height:1.45;
+  color:#423D56;
+}
+.parents strong{
+  display:block;
+  color:var(--purple);
+  font-weight:700;
+  margin-bottom:2px;
+}
+
+.actions{
+  margin-top:22px;
+  display:grid;
+  gap:10px;
+}
+.btn{
+  display:block;
+  padding:13px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:.98rem;
+  text-align:center;
+  border:1.5px solid var(--indigo);
+  transition:filter .15s ease;
+}
+.btn.primary{background:var(--indigo);color:#fff}
+.btn.secondary{background:transparent;color:var(--indigo)}
+.btn:hover{filter:brightness(1.08)}
+
+.section-sub{
+  margin:4px 0 0;
+  font-size:.95rem;
+  font-weight:600;
+  color:var(--purple);
+  letter-spacing:.2px;
+}
+.menu-group{
+  margin-top:18px;
+}
+.menu-group h2{
+  margin:0 0 8px;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.28rem;
+  font-weight:700;
+  color:var(--gold-dark);
+}
+.menu-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  font-size:.94rem;
+  line-height:1.58;
+  color:var(--ink);
+}
+.menu-list li{
+  margin:0 0 3px;
+}
+.bar-list li{
+  margin:0 0 4px;
+}
+.bar-list strong{
+  color:var(--indigo);
+}
+.small-note{
+  margin:6px 0 0;
+  font-size:.84rem;
+  color:var(--muted);
+}
+.diet-note{
+  margin:20px 0 0;
+  padding-top:12px;
+  border-top:1px dashed rgba(122,79,163,.35);
+  font-size:.84rem;
+  color:var(--muted);
+}
+.footer-brand{
+  margin-top:18px;
+  font-size:.82rem;
+  color:var(--muted);
+}
+
+@media print{
+  body{background:#fff;padding:0}
+  .nav-wrap,.actions{display:none!important}
+  main{max-width:none;gap:0}
+  .card{
+    box-shadow:none;
+    border-radius:0;
+    page-break-after:always;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .card:last-child{page-break-after:auto}
+}
+@media (max-width:360px){
+  .names{font-size:2.6rem}
+  .names.single-line{font-size:2.1rem}
+  .nav-wrap a{font-size:.85rem;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav-wrap" aria-label="ניווט בעמוד">
+  <a href="#invitation">ההזמנה</a>
+  <a href="#menu">תפריט הערב</a>
+  <a href="#bar">בר ואלכוהול</a>
+</nav>
+
+<main>
+  <!-- הזמנה -->
+  <section id="invitation" class="card arch">
+    <p class="bsd">בס"ד</p>
+    <p class="verse">"וארשתיך לי לעולם"</p>
+    <h1 class="names">שחר<br><span class="amp">&amp;</span><br>אלכס</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">שמחים ונרגשים להזמינכם לחגוג עמנו את יום נישואינו</p>
+    <p class="date-main">יום רביעי, 24 במרץ 2027</p>
+    <p class="date-heb">ט"ו באדר ב' תשפ"ז</p>
+    <p class="schedule">19:00 קבלת פנים &nbsp;|&nbsp; 20:00 חופה וקידושין</p>
+    <p class="venue">אולם גרייס, האצ"ל 9, ראשון לציון</p>
+    <p class="closing">נשמח לראותכם</p>
+
+    <div class="parents">
+      <div><strong>הורי הכלה</strong>שרון ושחר נחושתן</div>
+      <div><strong>הורי החתן</strong>אלכס ואלן סחנובצקי</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="https://waze.com/ul?ll=31.9885229,34.7670739&amp;navigate=yes" target="_blank" rel="noopener">ניווט בוויז לאולם גרייס</a>
+      <a class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%97%D7%AA%D7%95%D7%A0%D7%94%20%D7%A9%D7%97%D7%A8%20%D7%95%D7%90%D7%9C%D7%9B%D7%A1&amp;dates=20270324T190000/20270324T235900&amp;ctz=Asia/Jerusalem&amp;location=%D7%90%D7%95%D7%9C%D7%9D%20%D7%92%D7%A8%D7%99%D7%99%D7%A1%2C%20%D7%94%D7%90%D7%A6%D7%B4%D7%9C%209%2C%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">הוספה ל־Google Calendar</a>
+    </div>
+  </section>
+
+  <!-- תפריט אוכל -->
+  <section id="menu" class="card">
+    <h1 class="names single-line">שחר &amp; אלכס</h1>
+    <p class="section-sub">תפריט הערב &bull; אולם גרייס</p>
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="menu-group">
+      <h2>קבלת פנים</h2>
+      <ul class="menu-list">
+        <li>שווארמה בר, פאני פורי, באן אסאדו מפורק</li>
+        <li>קלאב סנדוויץ', פיצות בטאבון, דגים חמים וקציצות דגים</li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h2>על השולחן ומנות ביניים</h2>
+      <ul class="menu-list">
+        <li>צמד לחמים שחור ולבן בליווי מטבלים</li>
+        <li>סלטים עונתיים: עשבים ופיצוחים, מלפפונים וכרוב, חסות לאליק, סלקים צלויים, עגבניות שרי, טחינה הר ברכה</li>
+        <li>פתיח לשולחן: סיגר במילוי אסאדו מפורק</li>
+        <li>דג ים טרי: סלמון טוסקנה בתבלינים</li>
+        <li>מנת פתיחה: צלעות תירס בזיגוג מתקתק</li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h2>מנה עיקרית</h2>
+      <ul class="menu-list">
+        <li>סטייק אנטריקוט לצד קרפצ'ו תפוחי אדמה וירק צלוי</li>
+        <li>שיפוד פרגית לצד אורז ירוק</li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h2>קינוחים &amp; אפטר פארטי</h2>
+      <ul class="menu-list">
+        <li><strong>Grace Patisserie</strong> — בר קינוחים, פירות העונה וקינוחים חמים</li>
+        <li class="small-note">(פתוח מתחילת הערב ועד סופו)</li>
+        <li>אפטר פארטי: שניצל בחלה לצד צ'יפס ומטבלים</li>
+      </ul>
+    </div>
+
+    <p class="diet-note">מנות צמחוניות, טבעוניות וללא גלוטן יוגשו בהתאמה</p>
+  </section>
+
+  <!-- תפריט בר -->
+  <section id="bar" class="card">
+    <h1 class="names single-line">שחר &amp; אלכס</h1>
+    <p class="section-sub">תפריט בר &bull; GRACE</p>
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="menu-group">
+      <h2>קוקטיילים</h2>
+      <ul class="menu-list bar-list">
+        <li><strong>ערק Grace (קפוא)</strong> — מונין אננס, לימונענע, נענע וספרייט</li>
+        <li><strong>ואן גוך מלון</strong> — לימונענע, מונין תות וחמוציות</li>
+        <li><strong>ג'ין קוקטייל פירות</strong> — מונין אננס, תפוזים וחמוציות</li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h2>אלכוהול תוצרת חוץ</h2>
+      <ul class="menu-list bar-list">
+        <li><strong>וודקה:</strong> גריי גוס, בלוגה, ואן גוך בטעמים</li>
+        <li><strong>וויסקי:</strong> בלאק לייבל, ג'ק דניאלס, ג'יימסון</li>
+        <li><strong>ג'ין:</strong> בומביי ספייר</li>
+        <li><strong>ערק:</strong> עלית &nbsp;|&nbsp; <strong>קמפרי</strong> &nbsp;|&nbsp; <strong>פידג' תאנים</strong></li>
+        <li><strong>אפריטיף:</strong> מרטיני ביאנקו ורוסו</li>
+        <li><strong>רום:</strong> קפטן מורגן כהה, בקרדי</li>
+        <li><strong>ליקרים:</strong> באד אפל, סאוטרן קומפורט</li>
+        <li><strong>טקילה קוארבו</strong> &nbsp;|&nbsp; <strong>שמפניה</strong></li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h2>בירות מהחבית ויינות</h2>
+      <ul class="menu-list bar-list">
+        <li><strong>בירות:</strong> קרלסברג, טובורג</li>
+        <li><strong>יין אדום:</strong> קברנה סוביניון (ברקן)</li>
+        <li><strong>יין לבן:</strong> שאטו יבש (כרמל)</li>
+      </ul>
+    </div>
+
+    <p class="footer-brand">בר אלכוהול &bull; חוגגים עם שחר ואלכס</p>
+  </section>
+</main>
+
+</body>
+</html>
