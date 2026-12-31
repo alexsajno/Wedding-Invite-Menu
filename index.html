@@ -87,22 +87,15 @@ main{
 .panel.active{display:block}
 
 .panel-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
   margin-bottom:12px;
+  text-align:center;
 }
 .panel-title{
   margin:0;
   font-family:"David Libre",Georgia,serif;
-  font-size:1.3rem;
+  font-size:1.35rem;
   color:var(--gold-dark);
-}
-.hint{
-  font-size:.82rem;
-  color:var(--muted);
-  font-weight:600;
+  text-align:center;
 }
 
 .sheet-frame{
@@ -131,12 +124,15 @@ main{
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:12px 14px;
+  min-height:48px;
+  padding:10px 10px;
   border-radius:12px;
   text-decoration:none;
   font-family:inherit;
   font-weight:800;
-  font-size:.95rem;
+  font-size:.86rem;
+  line-height:1.15;
+  white-space:nowrap;
   border:1.5px solid var(--blue);
   background:var(--blue);
   color:#fff;
@@ -144,6 +140,7 @@ main{
 }
 .btn.full{
   grid-column:1 / -1;
+  font-size:.95rem;
 }
 .btn.outline{
   background:#fff;
@@ -153,6 +150,10 @@ main{
   background:var(--blue-dark);
   border-color:var(--blue-dark);
   color:#fff;
+}
+
+@media (max-width:390px){
+  .btn{font-size:.78rem;padding:10px 6px}
 }
 
 .lightbox{
@@ -199,15 +200,14 @@ main{
   <section id="panel-invite" class="panel active" role="tabpanel">
     <div class="panel-head">
       <h1 class="panel-title">שחר &amp; אלכס – הזמנה</h1>
-      <span class="hint">לחצו להגדלה</span>
     </div>
     <div class="sheet-frame">
       <img src="./invitation.jpg" alt="הזמנה לחתונה של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
     </div>
     <div class="actions">
       <a class="btn full" href="https://waze.com/ul?ll=31.9885229,34.7670739&amp;navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>
-      <a class="btn" href="https://raw.githubusercontent.com/alexsajno/Wedding/main/wedding_save_the_date.ics" download="wedding_save_the_date.ics">הוספה ביומן במכשיר</a>
       <a class="btn outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%97%D7%AA%D7%95%D7%A0%D7%94%20%D7%A9%D7%97%D7%A8%20%D7%95%D7%90%D7%9C%D7%9B%D7%A1&amp;dates=20270324T190000/20270324T235900&amp;ctz=Asia/Jerusalem&amp;location=%D7%90%D7%95%D7%9C%D7%9D%20%D7%92%D7%A8%D7%99%D7%99%D7%A1%2C%20%D7%94%D7%90%D7%A6%D7%B4%D7%9C%209%2C%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">הוספה ל־Google Calendar</a>
+      <a class="btn" href="https://raw.githubusercontent.com/alexsajno/Wedding/main/wedding_save_the_date.ics" download="wedding_save_the_date.ics">הוספה ביומן במכשיר</a>
     </div>
   </section>
 
@@ -215,7 +215,6 @@ main{
   <section id="panel-menu" class="panel" role="tabpanel">
     <div class="panel-head">
       <h2 class="panel-title">תפריט הערב – אולם גרייס</h2>
-      <span class="hint">לחצו להגדלה</span>
     </div>
     <div class="sheet-frame">
       <img src="./menu.jpg" alt="תפריט הערב של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
@@ -229,7 +228,6 @@ main{
   <section id="panel-bar" class="panel" role="tabpanel">
     <div class="panel-head">
       <h2 class="panel-title">תפריט בר ואלכוהול</h2>
-      <span class="hint">לחצו להגדלה</span>
     </div>
     <div class="sheet-frame">
       <img src="./alcohol.jpg" alt="תפריט בר ואלכוהול של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
