@@ -6,7 +6,7 @@
 <title>שחר ואלכס – הזמנה ותפריט החתונה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#FBF8F2;
@@ -17,7 +17,6 @@
   --gold:#A97C2B;
   --gold-light:#D2AE5C;
   --gold-dark:#7E5A1A;
-  --lilac:#C9B6E4;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -27,386 +26,337 @@ body{
   color:var(--ink);
   font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   background:
-    radial-gradient(circle at 0% 0%, rgba(122,79,163,.22), transparent 34%),
-    radial-gradient(circle at 100% 8%, rgba(45,58,140,.18), transparent 34%),
-    radial-gradient(circle at 0% 92%, rgba(45,58,140,.18), transparent 38%),
-    radial-gradient(circle at 100% 100%, rgba(122,79,163,.22), transparent 36%),
+    radial-gradient(circle at 0% 0%, rgba(122,79,163,.26), transparent 36%),
+    radial-gradient(circle at 100% 6%, rgba(45,58,140,.22), transparent 35%),
+    radial-gradient(circle at 0% 94%, rgba(45,58,140,.22), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(122,79,163,.26), transparent 36%),
     var(--ivory);
-  padding:16px 14px 48px;
+  padding:14px 14px 56px;
 }
 
-.nav-wrap{
+.topbar{
   position:sticky;
   top:10px;
-  z-index:20;
-  max-width:480px;
-  margin:0 auto 18px;
-  background:rgba(251,248,242,.92);
-  backdrop-filter:blur(8px);
-  border:1px solid rgba(210,174,92,.7);
-  border-radius:999px;
-  padding:6px;
+  z-index:30;
+  max-width:540px;
+  margin:0 auto 16px;
+  background:rgba(251,248,242,.94);
+  backdrop-filter:blur(10px);
+  border:1.5px solid var(--gold-light);
+  border-radius:18px;
+  padding:8px;
+  box-shadow:0 10px 26px rgba(31,27,46,.12);
+}
+.tabs{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:6px;
-  box-shadow:0 6px 20px rgba(31,27,46,.08);
 }
-.nav-wrap a{
-  text-decoration:none;
-  text-align:center;
-  font-size:.92rem;
-  font-weight:700;
+.tab{
+  appearance:none;
+  border:1.5px solid rgba(45,58,140,.22);
+  background:#fff;
   color:var(--indigo);
-  padding:9px 8px;
-  border-radius:999px;
-  transition:background .2s ease,color .2s ease;
+  border-radius:12px;
+  padding:10px 8px;
+  font-family:inherit;
+  font-size:.95rem;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:all .18s ease;
 }
-.nav-wrap a:hover,
-.nav-wrap a:focus-visible{
-  background:var(--indigo);
+.tab.active{
+  background:linear-gradient(135deg,var(--indigo),var(--purple));
   color:#fff;
-  outline:none;
+  border-color:transparent;
+  box-shadow:0 4px 14px rgba(45,58,140,.28);
+}
+.tab .pill{
+  font-size:.72rem;
+  padding:2px 6px;
+  border-radius:999px;
+  background:rgba(210,174,92,.25);
+  color:var(--gold-dark);
+  font-weight:700;
+}
+.tab.active .pill{
+  background:rgba(255,255,255,.22);
+  color:#fff;
 }
 
 main{
-  max-width:480px;
+  max-width:540px;
   margin:0 auto;
-  display:grid;
-  gap:22px;
 }
 
-.card{
-  background:rgba(251,248,242,.94);
-  border:1.5px solid var(--gold-light);
-  border-radius:18px;
-  padding:32px 24px 28px;
-  text-align:center;
-  box-shadow:0 10px 30px rgba(31,27,46,.06);
-  position:relative;
-}
-.card::before{
-  content:"";
-  position:absolute;
-  inset:8px;
-  border:1px solid rgba(210,174,92,.45);
-  border-radius:12px;
-  pointer-events:none;
-}
-
-.arch{
-  border-radius:26px;
-  padding-top:34px;
-}
-
-.bsd{
-  font-family:"David Libre",Georgia,serif;
-  font-size:.86rem;
-  color:var(--muted);
-  position:absolute;
-  top:18px;
-  right:24px;
-  margin:0;
-}
-.verse{
-  margin:8px 0 14px;
-  font-family:"David Libre",Georgia,serif;
-  font-size:1.05rem;
-  color:var(--purple);
-}
-.names{
-  margin:0;
-  font-family:"David Libre",Georgia,serif;
-  font-weight:700;
-  font-size:3rem;
-  line-height:1.08;
-  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 48%,var(--gold-dark) 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.names.single-line{
-  font-size:2.45rem;
-}
-.amp{
-  font-size:1.9rem;
-  display:inline-block;
-  margin:2px 0;
-  color:var(--gold);
-  -webkit-text-fill-color:var(--gold);
-}
-.rule{
-  width:64px;
-  height:1.5px;
-  background:linear-gradient(90deg,transparent,var(--gold-light),var(--purple),var(--gold-light),transparent);
-  margin:18px auto;
-}
-.lead{
-  margin:0 0 14px;
-  font-size:1.02rem;
-  line-height:1.5;
-  color:var(--ink);
-}
-.date-main{
-  margin:0;
-  font-family:"David Libre",Georgia,serif;
-  font-size:1.55rem;
-  font-weight:700;
-  color:var(--ink);
-}
-.date-heb{
-  margin:4px 0 0;
-  font-family:"David Libre",Georgia,serif;
-  font-size:1.02rem;
-  color:var(--purple);
-}
-.schedule{
-  margin:16px 0 0;
-  font-size:1rem;
-  font-weight:600;
-  color:var(--indigo);
-}
-.venue{
-  margin:8px 0 0;
-  font-size:1.02rem;
-  line-height:1.5;
-}
-.closing{
-  margin:18px 0 14px;
-  font-family:"David Libre",Georgia,serif;
-  font-size:1.12rem;
-  color:var(--ink);
-}
-.parents{
-  margin:14px auto 0;
-  padding-top:14px;
-  border-top:1px solid rgba(169,124,43,.32);
+.hero-cta{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:12px;
-  font-size:.88rem;
-  line-height:1.45;
-  color:#423D56;
+  gap:10px;
+  margin-bottom:14px;
 }
-.parents strong{
+.spot-btn{
+  border:none;
+  border-radius:14px;
+  padding:12px 14px;
+  font-family:inherit;
+  font-weight:800;
+  font-size:.95rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold) 55%,var(--gold-light));
+  box-shadow:0 8px 20px rgba(169,124,43,.28);
+  animation:pulseGlow 2.8s ease-in-out infinite;
+}
+.spot-btn.secondary{
+  background:linear-gradient(135deg,var(--purple),var(--indigo));
+  box-shadow:0 8px 20px rgba(122,79,163,.26);
+  animation-delay:1.4s;
+}
+@keyframes pulseGlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2px)}
+}
+
+.panel{
+  display:none;
+  background:rgba(251,248,242,.95);
+  border:1.5px solid var(--gold-light);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 12px 32px rgba(31,27,46,.08);
+}
+.panel.active{display:block}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.panel-title{
+  margin:0;
+  font-family:"David Libre",Georgia,serif;
+  font-size:1.35rem;
+  color:var(--gold-dark);
+}
+.hint{
+  font-size:.84rem;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.sheet-frame{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(210,174,92,.65);
+  background:#fff;
+}
+.sheet-frame img{
   display:block;
-  color:var(--purple);
-  font-weight:700;
-  margin-bottom:2px;
+  width:100%;
+  height:auto;
+  cursor:zoom-in;
 }
 
 .actions{
-  margin-top:22px;
+  margin-top:14px;
   display:grid;
+  grid-template-columns:1fr 1fr;
   gap:10px;
 }
 .btn{
-  display:block;
-  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:12px 14px;
   border-radius:12px;
   text-decoration:none;
-  font-weight:700;
-  font-size:.98rem;
+  font-family:inherit;
+  font-weight:800;
+  font-size:.94rem;
   text-align:center;
   border:1.5px solid var(--indigo);
-  transition:filter .15s ease;
+  cursor:pointer;
 }
 .btn.primary{background:var(--indigo);color:#fff}
-.btn.secondary{background:transparent;color:var(--indigo)}
-.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:#fff;color:var(--indigo)}
+.btn.full{grid-column:1 / -1}
 
-.section-sub{
-  margin:4px 0 0;
-  font-size:.95rem;
-  font-weight:600;
-  color:var(--purple);
-  letter-spacing:.2px;
-}
-.menu-group{
+.all-print{
   margin-top:18px;
+  display:none;
 }
-.menu-group h2{
-  margin:0 0 8px;
-  font-family:"David Libre",Georgia,serif;
-  font-size:1.28rem;
-  font-weight:700;
-  color:var(--gold-dark);
+
+/* Lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:rgba(20,17,31,.88);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
-.menu-list{
-  list-style:none;
-  margin:0;
-  padding:0;
-  font-size:.94rem;
-  line-height:1.58;
+.lightbox.open{display:flex}
+.lightbox img{
+  max-width:100%;
+  max-height:88vh;
+  border-radius:12px;
+  box-shadow:0 18px 48px rgba(0,0,0,.5);
+}
+.lightbox .close{
+  position:fixed;
+  top:14px;
+  left:14px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:none;
+  background:#fff;
   color:var(--ink);
-}
-.menu-list li{
-  margin:0 0 3px;
-}
-.bar-list li{
-  margin:0 0 4px;
-}
-.bar-list strong{
-  color:var(--indigo);
-}
-.small-note{
-  margin:6px 0 0;
-  font-size:.84rem;
-  color:var(--muted);
-}
-.diet-note{
-  margin:20px 0 0;
-  padding-top:12px;
-  border-top:1px dashed rgba(122,79,163,.35);
-  font-size:.84rem;
-  color:var(--muted);
-}
-.footer-brand{
-  margin-top:18px;
-  font-size:.82rem;
-  color:var(--muted);
+  font-size:1.3rem;
+  font-weight:800;
+  cursor:pointer;
 }
 
 @media print{
   body{background:#fff;padding:0}
-  .nav-wrap,.actions{display:none!important}
-  main{max-width:none;gap:0}
-  .card{
-    box-shadow:none;
-    border-radius:0;
+  .topbar,.hero-cta,.panel,.actions,.lightbox{display:none!important}
+  .all-print{display:block}
+  .print-sheet{
     page-break-after:always;
-    min-height:100vh;
+    width:100%;
+    height:100vh;
     display:flex;
-    flex-direction:column;
+    align-items:center;
     justify-content:center;
   }
-  .card:last-child{page-break-after:auto}
-}
-@media (max-width:360px){
-  .names{font-size:2.6rem}
-  .names.single-line{font-size:2.1rem}
-  .nav-wrap a{font-size:.85rem;padding:8px 4px}
+  .print-sheet:last-child{page-break-after:auto}
+  .print-sheet img{max-width:100%;max-height:100%;object-fit:contain}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav-wrap" aria-label="ניווט בעמוד">
-  <a href="#invitation">ההזמנה</a>
-  <a href="#menu">תפריט הערב</a>
-  <a href="#bar">בר ואלכוהול</a>
-</nav>
+<header class="topbar">
+  <div class="tabs" role="tablist" aria-label="בחירת מסך">
+    <button class="tab active" data-target="invite" role="tab" aria-selected="true">הזמנה</button>
+    <button class="tab" data-target="menu" role="tab" aria-selected="false">תפריט <span class="pill">אוכל</span></button>
+    <button class="tab" data-target="bar" role="tab" aria-selected="false">בר <span class="pill">פתוח</span></button>
+  </div>
+</header>
 
 <main>
+  <div class="hero-cta">
+    <button class="spot-btn" type="button" onclick="openTab('menu')">🍽️ תפריט הערב המלא</button>
+    <button class="spot-btn secondary" type="button" onclick="openTab('bar')">🍸 תפריט אלכוהול</button>
+  </div>
+
   <!-- הזמנה -->
-  <section id="invitation" class="card arch">
-    <p class="bsd">בס"ד</p>
-    <p class="verse">"וארשתיך לי לעולם"</p>
-    <h1 class="names">שחר<br><span class="amp">&amp;</span><br>אלכס</h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead">שמחים ונרגשים להזמינכם לחגוג עמנו את יום נישואינו</p>
-    <p class="date-main">יום רביעי, 24 במרץ 2027</p>
-    <p class="date-heb">ט"ו באדר ב' תשפ"ז</p>
-    <p class="schedule">19:00 קבלת פנים &nbsp;|&nbsp; 20:00 חופה וקידושין</p>
-    <p class="venue">אולם גרייס, האצ"ל 9, ראשון לציון</p>
-    <p class="closing">נשמח לראותכם</p>
-
-    <div class="parents">
-      <div><strong>הורי הכלה</strong>שרון ושחר נחושתן</div>
-      <div><strong>הורי החתן</strong>אלכס ואלן סחנובצקי</div>
+  <section id="panel-invite" class="panel active" role="tabpanel">
+    <div class="panel-head">
+      <h1 class="panel-title">שחר &amp; אלכס – הזמנה</h1>
+      <span class="hint">לחצו להגדלה</span>
     </div>
-
+    <div class="sheet-frame">
+      <img src="./invitation.jpg" alt="הזמנה לחתונה של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
+    </div>
     <div class="actions">
-      <a class="btn primary" href="https://waze.com/ul?ll=31.9885229,34.7670739&amp;navigate=yes" target="_blank" rel="noopener">ניווט בוויז לאולם גרייס</a>
-      <a class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%97%D7%AA%D7%95%D7%A0%D7%94%20%D7%A9%D7%97%D7%A8%20%D7%95%D7%90%D7%9C%D7%9B%D7%A1&amp;dates=20270324T190000/20270324T235900&amp;ctz=Asia/Jerusalem&amp;location=%D7%90%D7%95%D7%9C%D7%9D%20%D7%92%D7%A8%D7%99%D7%99%D7%A1%2C%20%D7%94%D7%90%D7%A6%D7%B4%D7%9C%209%2C%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">הוספה ל־Google Calendar</a>
+      <a class="btn primary" href="https://waze.com/ul?ll=31.9885229,34.7670739&amp;navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>
+      <a class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%97%D7%AA%D7%95%D7%A0%D7%94%20%D7%A9%D7%97%D7%A8%20%D7%95%D7%90%D7%9C%D7%9B%D7%A1&amp;dates=20270324T190000/20270324T235900&amp;ctz=Asia/Jerusalem&amp;location=%D7%90%D7%95%D7%9C%D7%9D%20%D7%92%D7%A8%D7%99%D7%99%D7%A1%2C%20%D7%94%D7%90%D7%A6%D7%B4%D7%9C%209%2C%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">הוספה ליומן</a>
+      <button class="btn secondary" type="button" onclick="openTab('menu')">מעבר לתפריט אוכל →</button>
+      <a class="btn secondary" href="./invitation.jpg" download="invitation-a5.jpg">הורדת A5</a>
     </div>
   </section>
 
   <!-- תפריט אוכל -->
-  <section id="menu" class="card">
-    <h1 class="names single-line">שחר &amp; אלכס</h1>
-    <p class="section-sub">תפריט הערב &bull; אולם גרייס</p>
-    <div class="rule" aria-hidden="true"></div>
-
-    <div class="menu-group">
-      <h2>קבלת פנים</h2>
-      <ul class="menu-list">
-        <li>שווארמה בר, פאני פורי, באן אסאדו מפורק</li>
-        <li>קלאב סנדוויץ', פיצות בטאבון, דגים חמים וקציצות דגים</li>
-      </ul>
+  <section id="panel-menu" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <h2 class="panel-title">תפריט הערב – אולם גרייס</h2>
+      <span class="hint">לחצו להגדלה</span>
     </div>
-
-    <div class="menu-group">
-      <h2>על השולחן ומנות ביניים</h2>
-      <ul class="menu-list">
-        <li>צמד לחמים שחור ולבן בליווי מטבלים</li>
-        <li>סלטים עונתיים: עשבים ופיצוחים, מלפפונים וכרוב, חסות לאליק, סלקים צלויים, עגבניות שרי, טחינה הר ברכה</li>
-        <li>פתיח לשולחן: סיגר במילוי אסאדו מפורק</li>
-        <li>דג ים טרי: סלמון טוסקנה בתבלינים</li>
-        <li>מנת פתיחה: צלעות תירס בזיגוג מתקתק</li>
-      </ul>
+    <div class="sheet-frame">
+      <img src="./menu.jpg" alt="תפריט הערב של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
     </div>
-
-    <div class="menu-group">
-      <h2>מנה עיקרית</h2>
-      <ul class="menu-list">
-        <li>סטייק אנטריקוט לצד קרפצ'ו תפוחי אדמה וירק צלוי</li>
-        <li>שיפוד פרגית לצד אורז ירוק</li>
-      </ul>
+    <div class="actions">
+      <button class="btn primary" type="button" onclick="openTab('bar')">מעבר לתפריט אלכוהול →</button>
+      <a class="btn secondary" href="./menu.jpg" download="menu-a5.jpg">הורדת A5</a>
+      <button class="btn secondary full" type="button" onclick="window.print()">הדפסה / שמירה כ-PDF</button>
     </div>
-
-    <div class="menu-group">
-      <h2>קינוחים &amp; אפטר פארטי</h2>
-      <ul class="menu-list">
-        <li><strong>Grace Patisserie</strong> — בר קינוחים, פירות העונה וקינוחים חמים</li>
-        <li class="small-note">(פתוח מתחילת הערב ועד סופו)</li>
-        <li>אפטר פארטי: שניצל בחלה לצד צ'יפס ומטבלים</li>
-      </ul>
-    </div>
-
-    <p class="diet-note">מנות צמחוניות, טבעוניות וללא גלוטן יוגשו בהתאמה</p>
   </section>
 
-  <!-- תפריט בר -->
-  <section id="bar" class="card">
-    <h1 class="names single-line">שחר &amp; אלכס</h1>
-    <p class="section-sub">תפריט בר &bull; GRACE</p>
-    <div class="rule" aria-hidden="true"></div>
-
-    <div class="menu-group">
-      <h2>קוקטיילים</h2>
-      <ul class="menu-list bar-list">
-        <li><strong>ערק Grace (קפוא)</strong> — מונין אננס, לימונענע, נענע וספרייט</li>
-        <li><strong>ואן גוך מלון</strong> — לימונענע, מונין תות וחמוציות</li>
-        <li><strong>ג'ין קוקטייל פירות</strong> — מונין אננס, תפוזים וחמוציות</li>
-      </ul>
+  <!-- תפריט אלכוהול -->
+  <section id="panel-bar" class="panel" role="tabpanel">
+    <div class="panel-head">
+      <h2 class="panel-title">תפריט בר ואלכוהול</h2>
+      <span class="hint">לחצו להגדלה</span>
     </div>
-
-    <div class="menu-group">
-      <h2>אלכוהול תוצרת חוץ</h2>
-      <ul class="menu-list bar-list">
-        <li><strong>וודקה:</strong> גריי גוס, בלוגה, ואן גוך בטעמים</li>
-        <li><strong>וויסקי:</strong> בלאק לייבל, ג'ק דניאלס, ג'יימסון</li>
-        <li><strong>ג'ין:</strong> בומביי ספייר</li>
-        <li><strong>ערק:</strong> עלית &nbsp;|&nbsp; <strong>קמפרי</strong> &nbsp;|&nbsp; <strong>פידג' תאנים</strong></li>
-        <li><strong>אפריטיף:</strong> מרטיני ביאנקו ורוסו</li>
-        <li><strong>רום:</strong> קפטן מורגן כהה, בקרדי</li>
-        <li><strong>ליקרים:</strong> באד אפל, סאוטרן קומפורט</li>
-        <li><strong>טקילה קוארבו</strong> &nbsp;|&nbsp; <strong>שמפניה</strong></li>
-      </ul>
+    <div class="sheet-frame">
+      <img src="./alcohol.jpg" alt="תפריט בר ואלכוהול של שחר ואלכס" onclick="openLightbox(this.src, this.alt)">
     </div>
-
-    <div class="menu-group">
-      <h2>בירות מהחבית ויינות</h2>
-      <ul class="menu-list bar-list">
-        <li><strong>בירות:</strong> קרלסברג, טובורג</li>
-        <li><strong>יין אדום:</strong> קברנה סוביניון (ברקן)</li>
-        <li><strong>יין לבן:</strong> שאטו יבש (כרמל)</li>
-      </ul>
+    <div class="actions">
+      <button class="btn primary" type="button" onclick="openTab('invite')">חזרה להזמנה</button>
+      <a class="btn secondary" href="./alcohol.jpg" download="alcohol-a5.jpg">הורדת A5</a>
+      <button class="btn secondary full" type="button" onclick="window.print()">הדפסה / שמירה כ-PDF</button>
     </div>
-
-    <p class="footer-brand">בר אלכוהול &bull; חוגגים עם שחר ואלכס</p>
   </section>
 </main>
 
+<!-- עותק מלא להדפסה -->
+<div class="all-print" aria-hidden="true">
+  <div class="print-sheet"><img src="./invitation.jpg" alt=""></div>
+  <div class="print-sheet"><img src="./menu.jpg" alt=""></div>
+  <div class="print-sheet"><img src="./alcohol.jpg" alt=""></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <button class="close" type="button" aria-label="סגירה" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openTab(key){
+  document.querySelectorAll('.tab').forEach(t => {
+    const active = t.dataset.target === key;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + key);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => openTab(tab.dataset.target));
+});
+function openLightbox(src, alt){
+  const img = document.getElementById('lightbox-img');
+  img.src = src;
+  img.alt = alt || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(e){
+  if(!e || e.target.id === 'lightbox' || e.target.classList.contains('close')){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeLightbox();
+});
+</script>
 </body>
 </html>
